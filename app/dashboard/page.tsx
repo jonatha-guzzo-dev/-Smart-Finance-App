@@ -113,32 +113,63 @@ useEffect(() => {
     );
   };
 
-  const editar = async (
-    id: number,
-    novoNome: string
-  ) => {
-    const token = localStorage.getItem("token");
+  
+const editar = async (
+  id: number,
+  novoNome: string,
+  novaCategoria: number,
+  novaData: string,
+  novoPreco: number
+) => {
+  const token = localStorage.getItem("token");
 
-    await fetch("/api/transacoes", {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({
-        id,
-        novoNome,
-      }),
-    });
+  const res = await fetch("/api/transacoes", {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      id,
+      novoNome,
+      novaCategoria,
+      novaData,
+      novoPreco,
+    }),
+  });
 
-    setDados(
-      dados.map((item) =>
-        item.id === id
-          ? { ...item, nome: novoNome }
-          : item
-      )
-    );
-  };
+  if (!res.ok) {
+    console.error("Erro ao editar transação:", await res.text());
+    alert("Não foi possível editar a transação.");
+    return;
+  }
+
+  // Atualiza os dados na tela depois que a API confirmar
+  setDados((dadosAtuais) =>
+    dadosAtuais.map((item) =>
+      item.id === id
+        ? {
+            ...item,
+            nome: novoNome,
+            categoria: {
+              ...item.categoria,
+              id: novaCategoria,
+               nome: {
+      1: "Alimentação",
+      2: "Transporte",
+      3: "Moradia",
+      4: "Investimentos",
+      5: "Lazer",
+    }[novaCategoria] ?? item.categoria.nome,
+            },
+            data: novaData,
+            valor: novoPreco,
+          }
+        : item
+    )
+  );
+};
+
   if (carregando) {
   return <p>Carregando...</p>;
 }
@@ -243,18 +274,79 @@ useEffect(() => {
               gap: "10px",
             }}
           >
-            <button
-              className="editar"
-              onClick={() => {
-                const novoNome =
-                  prompt("Novo nome");
+           
+<button
+  className="editar"
+  onClick={async () => {
+    const novoNome = prompt("Novo nome:", item.nome);
+    if (novoNome === null || !novoNome.trim()) return;
 
-                if (novoNome)
-                  editar(item.id, novoNome);
-              }}
-            >
-              Editar
-            </button>
+    const novoPrecoTexto = prompt(
+      "Novo preço:",
+      String(item.valor)
+    );
+    if (novoPrecoTexto === null) return;
+
+    const novoPreco = Number(
+      novoPrecoTexto.replace(",", ".")
+    );
+
+    if (!Number.isFinite(novoPreco) || novoPreco < 0) {
+      alert("Digite um preço válido.");
+      return;
+    }
+
+    const categorias: Record<number, string> = {
+      1: "Alimentação",
+      2: "Transporte",
+      3: "Moradia",
+      4: "Investimentos",
+      5: "Lazer",
+    };
+
+    const categoriaAtual = item.categoria.id;
+    const novaCategoriaTexto = prompt(
+      "Digite o número da categoria:\n1 - Alimentação\n2 - Transporte\n3 - Moradia\n4 - Investimentos\n5 - Lazer",
+      String(categoriaAtual)
+    );
+
+    if (novaCategoriaTexto === null) return;
+
+    const novaCategoria = Number(novaCategoriaTexto);
+
+    if (!categorias[novaCategoria]) {
+      alert("Categoria inválida.");
+      return;
+    }
+
+    const dataAtual = new Date(item.data)
+      .toISOString()
+      .slice(0, 10);
+
+    const novaData = prompt(
+      "Nova data (AAAA-MM-DD):",
+      dataAtual
+    );
+
+    if (
+      novaData === null ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(novaData)
+    ) {
+      alert("Digite uma data no formato AAAA-MM-DD.");
+      return;
+    }
+
+    await editar(
+      item.id,
+      novoNome.trim(),
+      novaCategoria,
+      novaData,
+      novoPreco
+    );
+  }}
+>
+  Editar
+</button>
 
             <button
               className="excluir"

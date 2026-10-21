@@ -62,9 +62,6 @@ export async function POST(req: Request) {
       JSON.stringify(ocrData, null, 2)
     );
 
-    // ==============================
-    // 2. Verificar resultado do OCR
-    // ==============================
 
     if (ocrData.IsErroredOnProcessing) {
       console.error(
@@ -140,16 +137,89 @@ export async function POST(req: Request) {
       ? dataEncontrada[0]
       : null;
 
+
+      let dataBanco: Date | undefined;
+
+if (dataCupom) {
+  const [dia, mes, ano] = dataCupom.split("/");
+
+  dataBanco = new Date(
+    Number(ano),
+    Number(mes) - 1,
+    Number(dia)
+  );
+}
     // ==============================
     // 6. Salvar no PostgreSQL
     // ==============================
+
+
+function descobrirCategoria(texto: string) {
+  const textoLower = texto.toLowerCase();
+
+  if (
+    textoLower.includes("mercado") ||
+    textoLower.includes("supermercado") ||
+    textoLower.includes("restaurante") ||
+    textoLower.includes("lancheria")
+  ) {
+    return "Alimentação";
+  }
+
+  if (
+    textoLower.includes("uber") ||
+    textoLower.includes("99") ||
+    textoLower.includes("transporte") ||
+    textoLower.includes("combustível") ||
+    textoLower.includes("gasolina")
+  ) {
+    return "Transporte";
+  }
+
+  if (
+    textoLower.includes("aluguel") ||
+    textoLower.includes("condomínio") ||
+    textoLower.includes("energia") ||
+    textoLower.includes("água")
+  ) {
+    return "Moradia";
+  }
+
+  if (
+    textoLower.includes("investimento") ||
+    textoLower.includes("aplicação")
+  ) {
+    return "Investimentos";
+  }
+
+  return "Lazer";
+}
+
+const nomeCategoria = descobrirCategoria(texto);
+
+const categoria = await prisma.categoria.findFirst({
+  where: {
+    nome: nomeCategoria,
+  },
+});
+
+if (!categoria) {
+  return NextResponse.json(
+    {
+      erro: `Categoria "${nomeCategoria}" não encontrada no banco`,
+    },
+    { status: 400 }
+  );
+}
+
 
     const transacao =
       await prisma.transacao.create({
         data: {
           nome: estabelecimento,
           valor,
-          categoriaId: 1,
+          categoriaId: categoria.id,
+          data: dataBanco ?? new Date(),
 
           // Temporariamente mantendo
           // seu usuário 1

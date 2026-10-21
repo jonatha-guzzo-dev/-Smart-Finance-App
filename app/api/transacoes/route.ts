@@ -170,7 +170,7 @@ export async function PUT(req: Request) {
 
     const transacao = await prisma.transacao.findUnique({
       where: {
-        id: body.id,
+        id: Number(body.id),
       },
     });
 
@@ -190,19 +190,26 @@ export async function PUT(req: Request) {
 
     const atualizada = await prisma.transacao.update({
       where: {
-        id: body.id,
+        id: Number(body.id),
       },
       data: {
         nome: body.novoNome,
-      },
+        categoriaId: Number(body.novaCategoria),
+        data: new Date(`${body.novaData}T12:00:00`),
+        valor:Number(body.novoPreco),
+            },
+            include:{
+              categoria:true,
+            }
     });
 
     return Response.json(atualizada);
 
-  } catch {
+  } catch (error){
+    console.log("erro ao autaulizar transação", error);
     return Response.json(
-      { error: "Token inválido" },
-      { status: 401 }
+      { error: "erro ao autaulizar transação" },
+      { status: 500 }
     );
   }
 }
