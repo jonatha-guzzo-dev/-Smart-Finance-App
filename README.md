@@ -6,24 +6,9 @@ The application allows users to create an account, authenticate securely, manage
 
 🚀 Live Demo: https://smart-finance-app-silk.vercel.app
 
-## 📸 Screenshots
+## Demonstration
 
-### Login
-
-![Login](public/docs/screenshots/login.png)
-
-### Register
-
-![Login](public/docs/screenshots/register.PNG)
-
-
-### Dashboard
-
-![Dashboard](public/docs/screenshots/inclusion_edition_transactions.PNG)
-
-### Gráficos
-
-![Gráficos](public/docs/screenshots/dashboard_graphics.PNG)
+https://github.com/user-attachments/assets/f35b44d6-164d-47c7-9c8b-238cfc162ed0
 
 
 ## Features
