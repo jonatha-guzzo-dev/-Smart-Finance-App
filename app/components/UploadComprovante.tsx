@@ -47,18 +47,6 @@ export default function UploadComprovante() {
   }
 
 
-  /*
-  const res = await fetch("/api/comprovante", {
-    method: "POST",
-    body: formData,
-  });
-
-  const data = await res.json();
-
-console.log(data);
-
-alert(JSON.stringify(data));
-*/
 }
 
   return (

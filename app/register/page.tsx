@@ -105,7 +105,7 @@ export default function Register() {
           </div>
         </div>
 
-        {/* Lado Direito: Banner Visual Verde (Sem o monitor) */}
+        {}
         <div style={styles.bannerSection}>
           <div style={styles.decorationCircle1} />
           <div style={styles.decorationCircle2} />
@@ -130,7 +130,7 @@ export default function Register() {
   );
 }
 
-// Estilos complementares que utilizam a paleta do seu globals.css
+
 const styles: { [key: string]: React.CSSProperties } = {
   pageWrapper: {
     minHeight: "100vh",

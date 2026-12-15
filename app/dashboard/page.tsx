@@ -2,11 +2,14 @@
 
 import { useRouter } from "next/navigation";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import GraficoCategorias from "../components/GraficoCategorias";
 import GraficoMedia from "../components/GraficoMedia";
 import GraficoGastosMeses from "../components/GraficoGastosMeses";
 import UploadComprovante from "../components/UploadComprovante";
+import IndicatorChart from "../components/ui/indicator-chart";
+import { formatMoney } from "../components/ui/indicator-chart-utils/chart-engine";
+import { candlesDeGastos } from "@/lib/candles-gastos";
 
 type Transacao = {
   id: number;
@@ -170,6 +173,8 @@ const editar = async (
   );
 };
 
+  const candles = useMemo(() => candlesDeGastos(dados), [dados]);
+
   if (carregando) {
   return <p>Carregando...</p>;
 }
@@ -254,7 +259,7 @@ const editar = async (
             <br />
 
             <span className="valor">
-              R$ {(item.valor ?? 0).toFixed(2)}
+              {formatMoney(item.valor ?? 0)}
             </span>
 
             {" • "}
@@ -264,7 +269,8 @@ const editar = async (
             {" • "}
 
             {new Date(item.data).toLocaleDateString(
-              "pt-BR"
+              "pt-BR",
+              { timeZone: "UTC" }
             )}
           </div>
 
@@ -382,6 +388,20 @@ const editar = async (
     </div>
 
     <div className="card">
+      <h2>Ritmo dos Gastos</h2>
+
+      <IndicatorChart
+        className="ic-gastos"
+        data={candles}
+        symbol="GASTOS"
+        name="Soma dos últimos 7 dias"
+        status={candles.length < 26 ? "empty" : "ready"}
+        defaultRange="3M"
+        height={420}
+      />
+    </div>
+
+    <div className="card">
       <h2>
         Total Gasto
       </h2>
@@ -391,15 +411,13 @@ const editar = async (
           color: "#2E7C68",
         }}
       >
-        R$
-        {" "}
-        {dados
-          .reduce(
+        {formatMoney(
+          dados.reduce(
             (acc, item) =>
               acc + (item.valor ?? 0),
             0
           )
-          .toFixed(2)}
+        )}
       </h1>
     </div>
 

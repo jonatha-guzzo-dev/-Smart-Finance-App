@@ -134,7 +134,7 @@ const styles: { [key: string]: React.CSSProperties } = {
   heroOverlay: {
     position: "absolute",
     inset: 0,
-    backgroundColor: "rgba(18, 60, 63, 0.75)", // Overlay escuro usando tom #123C3F
+    backgroundColor: "rgba(18, 60, 63, 0.75)", 
   },
   heroContent: {
     position: "relative",

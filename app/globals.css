@@ -986,7 +986,17 @@ font-size:28px;
 }
 
 
+/* ========================================
+   INDICATOR CHART (Ritmo dos Gastos)
+======================================== */
 
+/* gasto subindo é ruim: inverte o verde e o vermelho do gráfico */
+.ic-root.ic-gastos {
+  --ic-up: #e11d48;
+  --ic-down: #059669;
+}
 
-
-
+/* o button:hover global pintaria as abas de período de verde escuro */
+.ic-range__tab:hover {
+  background: none;
+}
