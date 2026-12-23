@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import "./globals.css";
-
-const geist = Geist({
-  subsets: ["latin"],
-});
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 
 export const metadata: Metadata = {
-  title: "Controle Financeiro Inteligente",
-  description: "Sistema Financeiro com IA",
+  title: "Smart Finance",
+  description: "Financial management and analytics dashboard",
 };
 
 export default function RootLayout({
@@ -17,9 +14,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR">
-      <body className={geist.className}>
-        {children}
+    <html lang="en">
+      <body className="sf-body">
+        <Header />
+        <div className="sf-main-slot">{children}</div>
+        <Footer />
       </body>
     </html>
   );

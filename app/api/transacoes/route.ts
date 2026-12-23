@@ -15,7 +15,7 @@ export async function GET(req: Request) {
   const auth = req.headers.get("authorization");
 
   if (!auth) {
-    return Response.json({ error: "Sem token" }, { status: 401 });
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   const token = auth.split(" ")[1];
@@ -122,12 +122,7 @@ export async function DELETE(req: Request) {
       );
     }
 
-    if (transacao.userId !== decoded.id) {
-      return Response.json(
-        { error: "Acesso negado" },
-        { status: 403 }
-      );
-    }
+  
 
     await prisma.transacao.delete({
       where: {
@@ -181,12 +176,7 @@ export async function PUT(req: Request) {
       );
     }
 
-    if (transacao.userId !== decoded.id) {
-      return Response.json(
-        { error: "Acesso negado" },
-        { status: 403 }
-      );
-    }
+  
 
     const atualizada = await prisma.transacao.update({
       where: {
