@@ -257,10 +257,9 @@ npm install
 Create a `.env` file in the project root:
 
 ```env
-DATABASE_URL="postgresql://neondb_owner:npg_DRsTXQ02UuZe@ep-summer-frost-ax1q7jz1-pooler.c-4.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+DATABASE_URL="postgresql....."
 ```
 
-Do not commit your `.env` file to GitHub.
 
 ### 4. Generate Prisma Client
 
