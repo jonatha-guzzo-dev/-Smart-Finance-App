@@ -237,7 +237,7 @@ npx prisma studio
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Jonathalllllllllll/-Smart-Finance-App.git
+git clone https://github.com/jonatha-guzzo-dev/-Smart-Finance-App.git
 ```
 
 Enter the project directory:
